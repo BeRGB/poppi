@@ -1,0 +1,154 @@
+---
+import type { PoppiHeroModule } from '../../types/poppi/hero';
+import { preferDevAsset } from '../../utils/assets';
+import logo from '../../assets/brand/poppi/logo.svg';
+
+const { links = [] } = Astro.props as { links?: PoppiHeroModule['navLinks'] };
+const logoSrc = preferDevAsset(logo, '/assets/poppi/logo.svg');
+---
+<nav>
+<div class="wrapper navbar">
+  <div class="navbar__inner">
+    <div class="navbar__brand">
+      <img class="navbar__logo" src={logoSrc} alt="Poppi logo" />
+    </div>
+    <button class="navbar__burger" type="button" aria-label="Otvori meni" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    {links && links.length > 0 && (
+      <nav class="navbar__menu" aria-label="Primarni meni">
+        {links.map((link) => (
+          <a class={`navbar__link ${link.highlight ? 'navbar__link--highlight' : ''}`} href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    )}
+  </div>
+</div>
+</nav>
+
+<style>
+.navbar {
+  --space-navbar: var(--space-000);
+  padding-block: var(--space-navbar);
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  backdrop-filter: blur(0px);
+  background: transparent;
+  transition: background 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease, opacity 0.25s ease;
+}
+
+.navbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(14px);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-075);
+  padding: var(--space-050) var(--padding-inline);
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__logo {
+  width: 96px;
+  height: auto;
+}
+
+.navbar__menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-050);
+  padding: var(--space-025);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+}
+
+.navbar__link {
+  padding: var(--space-050) var(--space-075);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.navbar__link--highlight {
+  background: #f0cd36;
+}
+
+.navbar__link:hover {
+  background: var(--color-brand-50);
+}
+
+.navbar__burger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-050);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-default);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.navbar__burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+@media (max-width: 960px) {
+  .navbar__menu {
+    display: none;
+    position: absolute;
+    top: calc(100% - var(--space-025));
+    right: var(--padding-inline);
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(320px, 90vw);
+  }
+
+  .navbar__menu.is-open {
+    display: flex;
+  }
+
+  .navbar__burger {
+    display: inline-flex;
+  }
+}
+</style>
+
+<script>
+  const nav = document.querySelector('.navbar');
+  const burger = document.querySelector('.navbar__burger');
+  const menu = document.querySelector('.navbar__menu');
+
+  const handleScroll = () => {
+    if (!nav) return;
+    if (window.scrollY > 8) {
+      nav.classList.add('is-scrolled');
+    } else {
+      nav.classList.remove('is-scrolled');
+    }
+  };
+
+  burger?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+</script>

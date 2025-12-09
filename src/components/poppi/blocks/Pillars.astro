@@ -1,0 +1,85 @@
+---
+import type { PoppiPillarsModule } from '../../../types/poppi/pillars';
+
+const data = Astro.props as PoppiPillarsModule;
+const items = data.items ?? [];
+---
+<section class="wrapper pillars">
+  <div class="pillars__body" data-layout="content">
+    <div class="pillars__grid">
+      {items.map((item) => (
+        <div class="pillars__item">
+          <div class="pillars__title-row">
+            <h2 class="pillars__title">{item.title}</h2>
+            {item.icon && (
+              <img class={`pillars__icon ${item.iconClass ?? ''}`} src={item.icon} alt="" loading="lazy" />
+            )}
+          </div>
+          {item.description && <p class="pillars__description">{item.description}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.pillars {
+  position: relative;
+  --section-space : var(--space-200);
+  padding-block: var(--section-space);
+}
+
+.pillars__body {
+  background: var(--surface-base);
+}
+
+.pillars__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; 
+  gap: var(--space-200);  
+}
+
+.pillars__item {
+  flex: 1 1 240px;              /* cca 3 kolone na širem ekranu */
+  max-width: 320px;             /* da ne budu preširoke */
+  text-align: center;
+}
+
+.pillars__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  justify-content: center;
+}
+
+.pillars__title {
+  margin: 0;
+}
+
+.pillars__icon {
+  width: 22px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.pillars__icon--dot {
+  width: 14px;
+  height: 14px;
+  filter: grayscale(1) brightness(0);
+}
+
+.pillars__description {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .pillars__body {
+    padding: var(--space-200) var(--padding-inline);
+  }
+
+  .pillars__title {
+  }
+}
+</style>

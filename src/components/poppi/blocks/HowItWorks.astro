@@ -1,0 +1,289 @@
+---
+import type { PoppiHowItWorksModule } from "../../../types/poppi/howItWorks";
+import { preferDevAsset } from "../../../utils/assets";
+import sparkOutline from "../../../assets/brand/poppi/spark-outline.svg";
+import spark from "../../../assets/brand/poppi/spark.svg";
+import ellipseFill from "../../../assets/brand/poppi/ellipse-fill.svg";
+import triangleFill from "../../../assets/brand/poppi/triangle-fill.svg";
+
+const data = Astro.props as PoppiHowItWorksModule;
+const steps = data.steps ?? [];
+const decorative = [
+  {
+    src: preferDevAsset(sparkOutline, "/assets/poppi/spark-outline.svg"),
+    top: "-60px",
+    left: "-15%",
+    size: "24px",
+  },
+  { src: preferDevAsset(spark, "/assets/poppi/spark.svg"), top: "-15px", left: "5%", size: "20px" },
+  {
+    src: preferDevAsset(ellipseFill, "/assets/poppi/ellipse-fill.svg"),
+    top: "25px",
+    left: "-10%",
+    size: "18px",
+  },
+  {
+    src: preferDevAsset(triangleFill, "/assets/poppi/triangle-fill.svg"),
+    top: "60px",
+    left: "-5%",
+    size: "16px",
+  },
+];
+---
+
+{
+  steps.length > 0 && (
+    <section class="wrapper steps">
+      <div class="steps__body" data-layout="content" data-steps>
+        <div class="steps__header">
+          {data.title && <h2 class="steps__title">{data.title}</h2>}
+          {data.description && (
+            <p class="steps__description">{data.description}</p>
+          )}
+        </div>
+
+        <div class="steps__list">
+          {steps.map((step, idx) => (
+            <div
+              class={`steps__item steps__item--${idx + 1} ${idx === 0 ? "steps__item--active" : ""}`}
+              data-step
+              data-index={idx}
+            >
+              <div class="steps__item-text">
+                <h3>
+                  <span>{idx + 1}</span> {step.title}
+                </h3>
+                {step.description && <p>{step.description}</p>}
+              </div>
+
+              <div class="steps__item-media">
+                <div class="steps__item-decor" aria-hidden="true">
+                  {decorative.map((shape) => (
+                    <img
+                      class="steps__decor-item"
+                      src={shape.src}
+                      alt=""
+                      loading="lazy"
+                      style={`--decor-top:${shape.top}; --decor-left:${shape.left}; --decor-size:${shape.size};`}
+                    />
+                  ))}
+                </div>
+
+                <div class="steps__item-media-inner">
+                  <img src={step.image} alt={step.title} loading="lazy" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .steps {
+    position: relative;
+    --steps-padding: var(--space-200);
+    --steps-gap: var(--space-100);
+  }
+
+  .steps__body {
+    display: grid;
+    gap: 24px;
+    position: relative;
+  }
+
+  .steps__header {
+    display: grid;
+    gap: 8px;
+  }
+
+  .steps__title {
+    margin: 0;
+  }
+
+  .steps__description {
+    margin: 0;
+    color: #4a4a4a;
+  }
+
+  .steps__list {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .steps__item {
+    border-left: 4px solid var(--border-primary);
+    padding: var(--steps-padding);
+
+  }
+
+  .steps__item--active {
+    border-color: var(--border-default);
+  }
+
+  .steps__item-text {
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--steps-gap);
+  }
+
+  .steps__item h3 {
+    cursor: pointer;
+  }
+
+  .steps__item h3 span {
+    font-weight: 800;
+    margin-right: 16px;
+  }
+
+  .steps__item p {
+    margin: 0;
+  }
+
+  .steps__item-media {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(320px, 45vw);
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  .steps__item-media-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .steps__item.steps__item--active .steps__item-media {
+    display: block;
+  }
+
+  .steps__item.steps__item--active .steps__item-media img:not(.steps__decor-item) {
+    width: 260px;
+    height: auto;
+  }
+
+  .steps__item-decor {
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .steps__decor-item {
+    position: absolute;
+    width: var(--decor-size, 20px);
+    height: var(--decor-size, 20px);
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0);
+    opacity: 0.75;
+    top: var(--decor-top, -24px);
+    left: var(--decor-left, -24px);
+    transform: translate(-50%, -50%);
+    animation: stepsDecorFloat var(--decor-duration, 16s) ease-in-out infinite
+      alternate;
+    animation-delay: var(--decor-delay, 0s);
+  }
+
+  .steps__decor-item[src*="spark"] {
+    animation:
+      stepsDecorFloat var(--decor-duration, 16s) ease-in-out infinite alternate,
+      stepsDecorSpin var(--decor-duration, 18s) linear infinite reverse;
+  }
+
+  .steps__decor-item[src*="triangle"] {
+    animation:
+      stepsDecorFloat var(--decor-duration, 16s) ease-in-out infinite alternate,
+      stepsDecorSpin var(--decor-duration, 20s) linear infinite;
+  }
+
+  .steps__decor-item[src*="ellipse"] {
+    animation:
+      stepsDecorFloat var(--decor-duration, 16s) ease-in-out infinite alternate,
+      stepsDecorPulse var(--decor-duration, 14s) ease-in-out infinite alternate;
+    opacity: 0.55;
+  }
+
+  @keyframes stepsDecorFloat {
+    0% {
+      transform: translate(-50%, -50%) translateY(0);
+    }
+    50% {
+      transform: translate(-50%, -52%) translateY(-6px);
+    }
+    100% {
+      transform: translate(-50%, -50%) translateY(0);
+    }
+  }
+
+  @keyframes stepsDecorSpin {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes stepsDecorPulse {
+    0% {
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .steps__item-text {
+      max-width: 100%;
+    }
+
+    .steps__item.steps__item--active .steps__item-media {
+      position: static;
+      margin-top: 20px;
+      width: 100%;
+      max-width: none;
+    }
+
+    .steps__item.steps__item--active .steps__item-media img {
+      max-height: 500px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-steps]");
+    if (!root) return;
+
+    const steps = Array.from(root.querySelectorAll("[data-step]"));
+
+    const setActive = (targetIndex) => {
+      steps.forEach((step, idx) => {
+        step.classList.toggle("steps__item--active", idx === targetIndex);
+      });
+    };
+
+    steps.forEach((step, idx) => {
+      step.addEventListener("click", () => setActive(idx));
+
+      const title = step.querySelector("h3");
+      title?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setActive(idx);
+      });
+    });
+
+    setActive(0);
+  })();
+</script>

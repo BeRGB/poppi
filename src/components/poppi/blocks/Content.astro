@@ -1,0 +1,112 @@
+---
+import type { PoppiContentModule } from '../../../types/poppi/content';
+
+const data = Astro.props as PoppiContentModule;
+const align = data.align ?? 'center';
+---
+<section class="wrapper content" data-align={align}  data-layout="content">
+  <div class="content__container">
+    <div class="content__body">
+      <div class="content__headline">
+        {data.description && <span class="content__description" set:html={data.description}></span>}
+        {data.title && <h2 class="content__title">{data.title}</h2>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.content {
+  position: relative;
+}
+
+.content__container {
+  background: #ffffff;
+}
+
+.content__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-025);
+  align-items: center;
+  text-align: center;
+}
+
+.content__headline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-025);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.content__title,
+.content__description {
+  margin: 0;
+}
+
+.content__description :global(a) {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 3px;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 10px;
+}
+
+.content__description :global(a:hover) {
+  color: #4c1fb5;
+}
+
+.content[data-align='left'] .content__body {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.content[data-align='left'] .content__headline {
+  justify-content: flex-start;
+}
+
+.content[data-align='right'] .content__body {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.content[data-align='right'] .content__headline {
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .content__container {
+    padding: var(--space-150) var(--padding-inline);
+  }
+}
+</style>
+
+<script is:inline>
+  (() => {
+    const playStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.poppi.customer&hl=en';
+    const appStoreUrl =
+      'https://apps.apple.com/pk/app/poppi-help-simplified/id6752777572';
+
+    const installLinks = document.querySelectorAll('a[data-install-link]');
+    if (!installLinks.length) return;
+
+    const resolveTarget = () => {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) return playStoreUrl;
+      if (/iPhone|iPad|iPod|Macintosh/.test(ua)) return appStoreUrl;
+      return appStoreUrl; // default for desktop/others
+    };
+
+    installLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = resolveTarget();
+        if (!target) return;
+        event.preventDefault();
+        window.location.href = target;
+      });
+    });
+  })();
+</script>

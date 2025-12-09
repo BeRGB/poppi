@@ -1,0 +1,91 @@
+---
+import type { PoppiFeaturesModule } from '../../../types/poppi/features';
+
+const data = Astro.props as PoppiFeaturesModule;
+const items = data.items ?? [];
+---
+<section class="wrapper features">
+  <div class="features__body" data-layout="content">
+    {(data.title || data.description) && (
+      <div class="features__header">
+        {data.title && <h2 class="features__title">{data.title}</h2>}
+        {data.description && <p class="features__description">{data.description}</p>}
+      </div>
+    )}
+    <div class="features__list">
+      {items.map((item) => (
+        <div class="features__item">
+          {item.icon && <img class="features__icon" src={item.icon} alt="" loading="lazy" />}
+          <div class="features__item-body">
+            <p class="features__item-title">{item.title}</p>
+            {item.description && <p class="features__item-description">{item.description}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.features {
+  position: relative;
+}
+
+.features__body {
+  display: grid;
+  gap: var(--space-150);
+  padding: var(--space-300) var(--padding-inline);
+  background: var(--surface-base);
+  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.features__header {
+  display: grid;
+  gap: var(--space-050);
+}
+
+.features__title {
+  margin: 0;
+}
+
+.features__description {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.features__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-100);
+}
+
+.features__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-050);
+  align-items: start;
+  padding: var(--space-100);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: var(--border-width) solid var(--border-default);
+}
+
+.features__icon {
+  width: var(--space-200);
+  height: var(--space-200);
+  object-fit: contain;
+}
+
+.features__item-title {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.features__item-description {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+</style>

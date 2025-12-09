@@ -1,0 +1,178 @@
+[
+  {
+    "hero": {
+      "title": "Sredi sve uz <br> Poppi app",
+      "subtitle": "Poppi.app",
+      "description": "Poppi app ti pomaže da brzo i lako pronađeš čistačicu (maestra) koja će ti pomoći da središ stvari po kući, stanu ili poslovnom prostoru.",
+      "backgroundDesktop": "/assets/images/hero/home.jpg",
+      "backgroundTablet": null,
+      "backgroundMobile": null,
+      "buttons": [
+        {
+          "label": "Preuzmi za Android",
+          "href": "https://play.google.com",
+          "variant": "primary"
+        },
+        {
+          "label": "Preuzmi za iOS",
+          "href": "https://apps.apple.com",
+          "variant": "secondary"
+        }
+      ],
+      "decorativeElements": [
+        "/assets/poppi/spark.svg",
+        "/assets/poppi/triangle-fill.svg",
+        "/assets/poppi/ellipse-fill.svg"
+      ],
+      "navLinks": [
+        {
+          "label": "Početna",
+          "href": "#"
+        },
+        {
+          "label": "Postani maestro",
+          "href": "#",
+          "highlight": true
+        },
+        {
+          "label": "FAQ",
+          "href": "#faq"
+        },
+        {
+          "label": "Kontakt",
+          "href": "#kontakt"
+        }
+      ]
+    }
+  },
+  {
+    "pillars": {
+      "items": [
+        {
+          "title": "Jednostavno",
+          "description": "postavite zahtev u nekoliko klikova",
+          "icon": "/assets/brand/poppi/ellipse-fill.svg",
+          "iconClass": "pillars__icon--dot"
+        },
+        {
+          "title": "Brzo",
+          "description": "u roku od 24 č. dobijete odgovor",
+          "icon": "/assets/brand/poppi/flash.svg"
+        },
+        {
+          "title": "Pouzdano",
+          "description": "usluga od verifikovanog profesionalca (maestra)",
+          "icon": "/assets/brand/poppi/true.svg"
+        }
+      ]
+    }
+  },
+  {
+    "howItWorks": {
+      "title": "Kako radi Poppi app",
+      "description": "Tri brza koraka od odabira usluge do potvrde termina u aplikaciji.",
+      "steps": [
+        {
+          "title": "Izaberite uslugu koja vam je potrebna",
+          "description": "Odaberite specifične aktivnosti vezane za uslugu kao npr. čišćenje poda, usisavanje, čišćenje kupatila tako da Maestro tačno zna šta vam je potrebno.",
+          "image": "/assets/images/content/how-it-works-1.png"
+        },
+        {
+          "title": "Izaberite datum i vreme",
+          "description": "Odaberite termin koji vam odgovara i odmah vidite dostupne opcije.",
+          "image": "/assets/images/content/how-it-works-2.png"
+        },
+        {
+          "title": "Pošaljite zahtev",
+          "description": "Potvrdite zahtev i dobijate brz odgovor verifikovanog maestra.",
+          "image": "/assets/images/content/how-it-works-3.png"
+        }
+      ]
+    }
+  },
+  {
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "question": "Kako funkcioniše aplikacija?",
+          "answer": "Dizajniran da pojednostavi vaše svakodnevne zadatke, Poppi obezbeđuje besprekorno iskustvo tako što vas povezuje sa verifikovanim Maestrom na osnovu vaših potreba, lokacije i rasporeda. Nema više beskrajne pretrage ili nepouzdanih preporuka – samo brza, pouzdana usluga na dohvat ruke. Za pružaoce usluga, Poppi nudi moćan način za rast vašeg poslovanja, postizanje novih klijenata i upravljanje rezervacijama – sve na jednom mestu",
+          "openByDefault": true
+        },
+        {
+          "question": "Ko pruža usluge čišćenja?",
+          "answer": "Usluge pružaju verifikovani maestri iz Poppi mreže koji prolaze proveru kvaliteta i dobijaju ocene korisnika posle svakog posla."
+        },
+        {
+          "question": "Da li mogu da biram ko mi dolazi?",
+          "answer": "Možeš uneti preferencije i označiti omiljene maestre. Aplikacija zatim povezuje zahtev sa onima koji najbolje odgovaraju tvom terminu i kriterijumima."
+        },
+        {
+          "question": "Koje vrste čišćenja nudite?",
+          "answer": "Nudimo standardno održavanje doma, dubinsko čišćenje, čišćenje poslovnih prostora i specifične zadatke poput prozora ili detaljnog kuhinjskog čišćenja."
+        },
+        {
+          "question": "Da li mogu da zakažem redovno čišćenje?",
+          "answer": "Da, možeš podesiti ponavljajuće termine (nedeljno, dvonedeljno ili mesečno) i po potrebi ih menjati u aplikaciji."
+        },
+        {
+          "question": "Kako plaćam uslugu?",
+          "answer": "Plaćanje ide bezgotovinski u aplikaciji putem kartice, a nakon čišćenja dobijaš račun i potvrdu o izvršenoj usluzi."
+        },
+        {
+          "question": "Šta ako nisam zadovoljan/na uslugom?",
+          "answer": "Ako nešto nije urađeno kako treba, prijavi kroz aplikaciju ili podršku – ponudićemo korekciju, novi termin ili povraćaj u skladu sa politikom kvaliteta."
+        },
+        {
+          "question": "Da li su čistači osigurani?",
+          "answer": "Maestri na Poppi platformi prolaze verifikaciju i imaju pokriće u skladu sa pravilima platforme, tako da je tvoj prostor zaštićen."
+        },
+        {
+          "question": "Šta ako želim da otkažem zakazano čišćenje?",
+          "answer": "Termin možeš otkazati direktno u aplikaciji; javi što ranije da obavestimo maestra i oslobodimo termin bez dodatnih troškova."
+        }
+      ]
+    }
+  },
+  {
+    "testimonial": {
+      "title": "Rekli su o nama",
+      "intervalMs": 10000,
+      "items": [
+        {
+          "quote": "Prvi put sam naručio čišćenje preko aplikacije i bio sam oduševljen – sve jednostavno, jasno i bez gubljenja vremena. Osoba koja je došla bila je profesionalna i temeljna. Koristim je redovno!",
+          "name": "Dragan M.",
+          "role": null,
+          "avatar": "/assets/images/content/testimonial-1.svg"
+        },
+        {
+          "quote": "Zakazivanje termina traje minut, a tim je stigao tačno na vreme. Posao su završili temeljno i dobila sam izveštaj u aplikaciji. Nema cimanja ni poziva.",
+          "name": "Ivana K.",
+          "role": null,
+          "avatar": "/assets/images/content/testimonial-2.svg"
+        },
+        {
+          "quote": "Kao vlasnik malog biznisa, važno mi je da prostor bude besprekoran. Poppi mi je olakšao da nađem pouzdan tim koji dolazi redovno bez dodatne organizacije.",
+          "name": "Milan P.",
+          "role": "Vlasnik studija",
+          "avatar": "/assets/images/content/testimonial-3.svg"
+        }
+      ]
+    }
+  },
+  {
+    "slalom": {
+      "title": "Tim",
+      "description": "Poppi je tim iskusnih profesionalaca posvećenih povezivanju ljudi u Srbiji sa pouzdanim uslugama. Naša misija je da kroz jednostavnu, sigurnu i efikasnu aplikaciju olakšamo svakodnevne zadatke i osnažimo Maestre. Uz energiju, iskustvo i jasnu viziju, gradimo platformu koja rešava izazove u kući – brzo i lako.",
+      "image": "/assets/images/content/team.svg",
+      "align": "right"
+    }
+  },
+  {
+    "content": {
+      "title": null,
+      "description": "<span class=\"text-2xl weight-bold\"><a data-install-link href=\"https://poppi.app\">Instaliraj</a> Poppi.app </span>",
+      "align": "center"
+    }
+  }
+]

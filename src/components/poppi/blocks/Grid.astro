@@ -1,0 +1,104 @@
+---
+import type { PoppiGridModule } from '../../../types/poppi/grid';
+
+const data = Astro.props as PoppiGridModule;
+const items = data.items ?? [];
+const columns = data.columns ?? 3;
+---
+<section class="wrapper grid-block">
+  <div class="grid-block__body" style={`--grid-columns:${columns};`} data-layout="content">
+    {(data.title || data.description) && (
+      <div class="grid-block__header">
+        {data.title && <h2 class="grid-block__title">{data.title}</h2>}
+        {data.description && <p class="grid-block__description">{data.description}</p>}
+      </div>
+    )}
+    <div class="grid-block__items">
+      {items.map((item) => (
+        <article class="grid-block__item">
+          {item.media && <img class="grid-block__media" src={item.media} alt="" loading="lazy" />}
+          <h3 class="grid-block__item-title">{item.title}</h3>
+          {item.description && <p class="grid-block__item-description">{item.description}</p>}
+          {item.href && (
+            <a class="grid-block__link" href={item.href}>
+              Saznaj više
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.grid-block {
+  position: relative;
+}
+
+.grid-block__body {
+  display: grid;
+  gap: var(--space-150);
+}
+
+.grid-block__header {
+  display: grid;
+  gap: var(--space-050);
+}
+
+.grid-block__title {
+  margin: 0;
+}
+
+.grid-block__description {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.grid-block__items {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--space-100);
+}
+
+.grid-block__item {
+  padding: var(--space-100);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-default);
+  background: var(--surface-base);
+  display: grid;
+  gap: var(--space-050);
+  box-shadow: var(--shadow-sm);
+}
+
+.grid-block__media {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.grid-block__item-title {
+  margin: 0;
+}
+
+.grid-block__item-description {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.grid-block__link {
+  margin-top: var(--space-012);
+  color: var(--brand-primary);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.grid-block__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .grid-block__items {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+</style>

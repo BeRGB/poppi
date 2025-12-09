@@ -1,0 +1,171 @@
+---
+import type { PoppiSlalomModule } from "../../../types/poppi/slalom";
+
+const data = Astro.props as PoppiSlalomModule;
+const alignRight = data.align === "right";
+const bullets = data.bullets ?? [];
+---
+
+<section class={`wrapper slalom ${alignRight ? "slalom--right" : ""}`} data-layout="content">
+  <div class="slalom__body" >
+    <div class="slalom__media">
+      <img
+        class="slalom__image"
+        src={data.image}
+        alt={data.title}
+        loading="lazy"
+      />
+    </div>
+    <div class="slalom__content">
+      {data.eyebrow && <p class="slalom__eyebrow">{data.eyebrow}</p>}
+      <h2 class="slalom__title">{data.title}</h2>
+      {data.description && <p class="slalom__description">{data.description}</p>}
+      {
+        bullets.length > 0 && (
+          <ul class="slalom__list">
+            {bullets.map((item) => (
+              <li class="slalom__item">
+                {item.icon && (
+                  <img
+                    class="slalom__item-icon"
+                    src={item.icon}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+                <div class="slalom__item-body">
+                  <p class="slalom__item-title">{item.title}</p>
+                  {item.description && (
+                    <p class="slalom__item-description">{item.description}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        data.button && (
+          <div class="slalom__actions">
+            <a
+              class={`slalom__button slalom__button--${data.button.variant}`}
+              href={data.button.href}
+            >
+              {data.button.label}
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .slalom {
+    position: relative;
+  }
+
+  .slalom__body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-200);
+    align-items: center;
+    border-radius: var(--radius-lg);
+  }
+
+  .slalom--right .slalom__media {
+    order: 2;
+  }
+
+  .slalom__media {
+    width: 100%;
+  }
+
+  .slalom__image {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+  }
+
+  .slalom__content {
+    display: grid;
+    gap: var(--space-075);
+  }
+
+  .slalom__eyebrow {
+    margin: 0;
+    font-weight: var(--weight-medium);
+    letter-spacing: calc(var(--space-012) / 2);
+    color: var(--brand-primary);
+    text-transform: uppercase;
+  }
+
+  .slalom__title {
+    margin: 0;
+  }
+
+  .slalom__description {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  .slalom__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-050);
+  }
+
+  .slalom__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-050);
+    align-items: start;
+  }
+
+  .slalom__item-icon {
+    width: var(--space-200);
+    height: var(--space-200);
+    object-fit: contain;
+  }
+
+  .slalom__item-title {
+    margin: 0;
+    font-weight: var(--weight-medium);
+  }
+
+  .slalom__item-description {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  .slalom__actions {
+    display: flex;
+    gap: var(--space-050);
+    margin-top: var(--space-025);
+  }
+
+  .slalom__button {
+    display: inline-flex;
+    padding: var(--space-050) var(--space-100);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+    border: var(--border-width) solid transparent;
+  }
+
+  .slalom__button--primary {
+    background: var(--brand-primary);
+    color: var(--text-inverse);
+    border-color: var(--brand-primary);
+  }
+
+  .slalom__button--secondary {
+    background: transparent;
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+  }
+</style>

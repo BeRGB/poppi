@@ -1,0 +1,16 @@
+---
+import { poppiBlockMap, type PoppiBlockKey } from './blockMap';
+import type { PoppiBlock } from '../../types/poppi/blocks';
+
+type PoppiBlockValue = PoppiBlock extends Record<string, infer V> ? V : never;
+type PoppiBlockEntry = Record<PoppiBlockKey, PoppiBlockValue>;
+
+const { blocks } = Astro.props as { blocks: PoppiBlock[] };
+---
+{blocks.map((block) => {
+  const blockEntry = block as PoppiBlockEntry;
+  const [key, value] = Object.entries(blockEntry)[0] as [PoppiBlockKey, PoppiBlockValue];
+  const Component = poppiBlockMap[key];
+  if (!Component) return null;
+  return <Component {...value} />;
+})}

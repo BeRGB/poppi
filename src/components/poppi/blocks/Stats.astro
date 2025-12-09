@@ -1,0 +1,55 @@
+---
+import type { PoppiStatItem } from '../../../types/poppi/stats';
+
+const data = Astro.props as PoppiStatItem[];
+---
+<section class="wrapper stats">
+  <div class="stats__body" data-layout="content">
+    {data.map((item) => (
+      <div class="stats__item">
+        <p class="stats__value">{item.value}</p>
+        <p class="stats__label">{item.label}</p>
+        {item.subtext && <p class="stats__subtext">{item.subtext}</p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+.stats {
+  position: relative;
+}
+
+.stats__body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-100);
+  padding: var(--space-200) var(--padding-inline);
+  border-radius: var(--radius-lg);
+  background: var(--surface-base);
+  border: var(--border-width) solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.stats__item {
+  display: grid;
+  gap: var(--space-025);
+  text-align: center;
+}
+
+.stats__value {
+  margin: 0;
+  font-weight: var(--weight-bold);
+  color: var(--brand-primary);
+}
+
+.stats__label {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.stats__subtext {
+  margin: 0;
+  color: var(--text-secondary);
+}
+</style>

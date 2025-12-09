@@ -1,0 +1,205 @@
+---
+import type { PoppiHeroModule } from '../../../types/poppi/hero';
+import { preferDevAsset } from '../../../utils/assets';
+import googlePlay from '../../../assets/brand/stores/google-play.svg';
+import appStore from '../../../assets/brand/stores/app-store.svg';
+
+const data = Astro.props as PoppiHeroModule;
+const bgDesktop = data.backgroundDesktop;
+const bgTablet = data.backgroundTablet ?? bgDesktop;
+const bgMobile = data.backgroundMobile ?? bgTablet ?? bgDesktop;
+const buttons = data.buttons ?? [];
+const decorative = data.decorativeElements ?? [];
+---
+<section
+  class="hero wrapper"
+  style={`--hero-bg-desktop:url('${bgDesktop}'); --hero-bg-tablet:url('${bgTablet}'); --hero-bg-mobile:url('${bgMobile}');`}
+>
+
+  <div class="hero__content">
+    <h1 class="hero__title" set:html={data.title}></h1>
+    {data.description && <p class="hero__description">{data.description}</p>}
+    {buttons.length > 0 && (
+      <div class="hero__stores">
+        {buttons.map((button, idx) => {
+          const icon =
+            idx === 0
+              ? preferDevAsset(googlePlay, '/assets/google-play.svg')
+              : preferDevAsset(appStore, '/assets/app-store.svg');
+          return (
+            <a class="hero__store-link" href={button.href} aria-label={button.label}>
+              <img class="hero__store-icon" src={icon} alt={button.label} loading="lazy" />
+            </a>
+          );
+        })}
+      </div>
+    )}
+    {decorative.length > 0 && (
+      <div class="hero__decor">
+        {decorative.map((item) => (
+          <img class="hero__decor-item" src={item} alt="" loading="lazy" />
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--text-primary);
+  background-image: var(--hero-bg-desktop);
+  background-size: cover;
+  background-position: center;
+  min-height: 70vh;
+}
+
+.hero__content {
+  position: relative;
+  max-width: min(calc(var(--content-max-width) / 1.8), 100%);
+  display: flex;
+  gap: var(--space-250);
+  min-height: 70vh;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero__subtitle {
+  margin: 0;
+  font-weight: var(--weight-medium);
+  letter-spacing: calc(var(--space-012) / 2);
+  color: var(--brand-primary);
+}
+
+.hero__title {
+  line-height: 1;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero__description {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.hero__stores {
+  display: flex;
+  gap: var(--space-050);
+  flex-wrap: wrap;
+}
+
+.hero__store-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__store-icon {
+  height: 45px;
+  width: auto;
+}
+
+.hero__decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__decor-item {
+  position: absolute;
+  width: clamp(1.5rem, 3vw, 2rem);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(var(--shadow-sm));
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+}
+
+.hero__decor-item:nth-child(1) {
+  top: 18%;
+  left: 78%;
+  animation-delay: -3s;
+}
+
+.hero__decor-item:nth-child(2) {
+  top: 34%;
+  left: 70%;
+  animation-delay: -6s;
+}
+
+.hero__decor-item:nth-child(3) {
+  top: 40%;
+  left: 84%;
+  animation-delay: -9s;
+}
+
+.hero__decor-item:nth-child(4) {
+  top: 66%;
+  left: 74%;
+  animation-delay: -12s;
+}
+
+.hero__decor-item[src*="ellipse"] {
+  animation: decorPulse 7s ease-in-out infinite;
+}
+
+.hero__decor-item[src*="triangle"] {
+  animation: decorRotate 18s linear infinite;
+}
+
+.hero__decor-item[src*="spark"] {
+  animation: decorRotateReverse 16s linear infinite;
+}
+
+@keyframes decorPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(-50%, -52%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.4;
+  }
+}
+
+@keyframes decorRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes decorRotateReverse {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    padding: var(--space-300) var(--space-150);
+    padding-top: var(--space-300);
+    background-image: var(--hero-bg-tablet);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: var(--space-200) var(--space-100);
+    background-image: var(--hero-bg-mobile);
+  }
+
+  .hero__title {
+  }
+}
+</style>

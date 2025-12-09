@@ -1,0 +1,88 @@
+---
+import type { PoppiHighlightModule } from '../../../types/poppi/highlight';
+
+const data = Astro.props as PoppiHighlightModule;
+const items = data.items ?? [];
+---
+<section class="wrapper highlight">
+  <div class="highlight__body" data-layout="content">
+    {(data.title || data.description) && (
+      <div class="highlight__header">
+        {data.title && <h2 class="highlight__title">{data.title}</h2>}
+        {data.description && <p class="highlight__description">{data.description}</p>}
+      </div>
+    )}
+    <div class="highlight__grid">
+      {items.map((item) => (
+        <div class="highlight__item">
+          {item.icon && <img class="highlight__icon" src={item.icon} alt="" loading="lazy" />}
+          <p class="highlight__item-title">{item.title}</p>
+          {item.description && <p class="highlight__item-description">{item.description}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.highlight {
+  position: relative;
+}
+
+.highlight__body {
+  display: grid;
+  gap: var(--space-150);
+  padding: var(--space-300) var(--padding-inline);
+  background: var(--surface-base);
+  border-radius: var(--radius-lg);
+  border: var(--border-width) solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.highlight__header {
+  display: grid;
+  gap: var(--space-050);
+}
+
+.highlight__title {
+  margin: 0;
+}
+
+.highlight__description {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.highlight__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-100);
+}
+
+.highlight__item {
+  display: grid;
+  gap: var(--space-050);
+  padding: var(--space-100);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: var(--border-width) solid var(--border-default);
+}
+
+.highlight__icon {
+  width: var(--space-200);
+  height: var(--space-200);
+  object-fit: contain;
+}
+
+.highlight__item-title {
+  margin: 0;
+  font-weight: var(--weight-bold);
+}
+
+.highlight__item-description {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+</style>

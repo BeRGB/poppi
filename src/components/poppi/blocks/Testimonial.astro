@@ -1,0 +1,232 @@
+---
+import type { PoppiTestimonialModule } from '../../../types/poppi/testimonial';
+
+const data = Astro.props as PoppiTestimonialModule;
+const items = data.items ?? [];
+const interval = data.intervalMs ?? 10000;
+---
+{items.length > 0 && (
+  <section class="wrapper testimonials" data-testimonial data-interval={interval}>
+    <div class="testimonials__body" data-layout="breakin">
+      {data.title && <h2 class="testimonials__title">{data.title}</h2>}
+
+      <div class="testimonials__viewport" data-testimonial-viewport>
+        <div class="testimonials__track" data-testimonial-track style={`--count:${items.length}; --active-index:0;`}>
+          {items.map((item, index) => (
+            <article class="testimonial-card" data-testimonial-item data-index={index} aria-hidden={index === 0 ? 'false' : 'true'}>
+              {item.avatar && <img class="testimonial-card__avatar" src={item.avatar} alt={item.name} loading="lazy" />}
+              <div class="testimonial-card__content">
+                <p class="testimonial-card__name">{item.name}</p>
+                {item.role && <p class="testimonial-card__role">{item.role}</p>}
+                <p class="testimonial-card__quote">“{item.quote}”</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {items.length > 1 && (
+        <div class="testimonials__dots" role="tablist" aria-label="Testimonial navigacija">
+          {items.map((_, index) => (
+            <button
+              class={`testimonials__dot ${index === 0 ? 'is-active' : ''}`}
+              data-testimonial-dot
+              type="button"
+              aria-label={`Prikaži testimonial ${index + 1}`}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              data-index={index}
+            ></button>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+.testimonials {
+  position: relative;
+}
+
+.testimonials__body {
+  display: grid;
+  gap: var(--space-150);
+  justify-items: center;
+  text-align: center;
+}
+
+.testimonials__title {
+  margin: 0;
+}
+
+.testimonials__viewport {
+  min-height: 240px;
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto;
+}
+
+.testimonials__track {
+  display: flex;
+  width: calc(100% * var(--count, 1));
+  height: 100%;
+  transition: transform 400ms ease;
+  transform: translateX(calc(-100% / var(--count, 1) * var(--active-index, 0)));
+  will-change: transform;
+}
+
+.testimonial-card {
+  flex: 0 0 calc(100% / var(--count, 1));
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-075);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  max-width: 100%;
+  border-radius: var(--radius-lg);
+
+  background: var(--surface-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial-card__avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: var(--border-width) solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+  margin: auto;
+}
+
+.testimonial-card__content {
+  text-align: left;
+  display: grid;
+  gap: var(--space-025);
+}
+
+.testimonial-card__name {
+  margin: 0;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.testimonial-card__role {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.testimonial-card__quote {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.testimonials__dots {
+  display: flex;
+  gap: var(--space-050);
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonials__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: var(--color-neutral-200);
+  padding: 0;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.testimonials__dot.is-active {
+  background: var(--brand-primary);
+  transform: scale(1.1);
+}
+
+.testimonials__dot:hover {
+  background: var(--brand-hover);
+}
+
+@media (max-width: 720px) {
+  .testimonials__body {
+    padding: var(--space-200) var(--padding-inline);
+  }
+
+  .testimonials__title {
+  }
+
+  .testimonials__viewport {
+    min-height: 220px;
+  }
+
+  .testimonial-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .testimonial-card__content {
+    text-align: center;
+  }
+}
+</style>
+
+<script>
+  const initTestimonials = () => {
+    const testimonials = document.querySelectorAll<HTMLElement>('[data-testimonial]:not([data-initialized])');
+
+    testimonials.forEach((root) => {
+      root.dataset.initialized = 'true';
+      const items = Array.from(root.querySelectorAll<HTMLElement>('[data-testimonial-item]'));
+      const track = root.querySelector<HTMLElement>('[data-testimonial-track]');
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-testimonial-dot]'));
+      const intervalMs = Number(root.dataset.interval ?? '10000') || 10000;
+
+      if (!track || items.length <= 1) return;
+
+      let activeIndex = 0;
+      let timer: number | undefined;
+
+      const setActive = (nextIndex: number) => {
+        activeIndex = (nextIndex + items.length) % items.length;
+        track.style.setProperty('--active-index', String(activeIndex));
+        items.forEach((item, idx) => item.setAttribute('aria-hidden', idx === activeIndex ? 'false' : 'true'));
+        dots.forEach((dot, idx) => {
+          const isActive = idx === activeIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+      };
+
+      const start = () => {
+        clearInterval(timer);
+        timer = window.setInterval(() => setActive(activeIndex + 1), intervalMs);
+      };
+
+      const stop = () => clearInterval(timer);
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const index = Number(dot.dataset.index);
+          setActive(index);
+          start();
+        });
+      });
+
+      root.addEventListener('pointerenter', stop);
+      root.addEventListener('pointerleave', start);
+
+      // Initialize
+      setActive(0);
+      start();
+    });
+  };
+
+  // Run on load
+  initTestimonials();
+
+  // Re-run on Astro page transitions
+  document.addEventListener('astro:page-load', initTestimonials);
+</script>

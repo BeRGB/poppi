@@ -1,0 +1,163 @@
+---
+import type { PoppiFaqModule } from '../../../types/poppi/faq';
+
+const data = Astro.props as PoppiFaqModule;
+const items = data.items ?? [];
+---
+{items.length > 0 && (
+  <section class="wrapper faq" id="faq" data-faq>
+    <div class="faq__body" data-layout="breakin">
+      <div class="faq__header">
+        {data.title && <h2 class="faq__title">{data.title}</h2>}
+        {data.description && <p class="faq__description">{data.description}</p>}
+      </div>
+
+      <div class="faq__list">
+        {items.map((item, index) => (
+          <details
+            class="faq__item"
+            data-faq-item
+            data-index={index}
+            open={item.openByDefault ?? index === 0}
+          >
+            <summary class="faq__summary">
+              <span class="faq__number">{index + 1}.</span>
+              <span class="faq__question">{item.question}</span>
+              <span class="faq__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__answer">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+.faq {
+  position: relative;
+}
+
+.faq__body {
+  display: grid;
+  gap: var(--space-150);
+  margin: 0 auto;
+}
+
+.faq__header {
+  display: grid;
+  gap: var(--space-025);
+  text-align: center;
+}
+
+.faq__title {
+  margin: 0;
+}
+
+.faq__description {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.faq__list {
+  display: grid;
+  gap: 0;
+}
+
+.faq__item {
+  padding: var(--space-100) 0;
+}
+.faq__item:not(:last-of-type) {
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.faq__summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-050);
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.faq__summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__number {
+  min-width: 1.75rem;
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.faq__question {
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.faq__chevron {
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--text-secondary);
+  border-bottom: 2px solid var(--text-secondary);
+  transform: rotate(45deg);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.faq__item[open] .faq__chevron {
+  transform: rotate(225deg);
+  border-color: var(--text-primary);
+}
+
+.faq__answer {
+  margin-top: var(--space-050);
+  margin-left: calc(1.75rem + var(--space-050));
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+.faq__item[open] .faq__summary {
+  align-items: flex-start;
+}
+
+@media (max-width: 640px) {
+  .faq__body {
+    padding: var(--space-150) var(--padding-inline);
+  }
+
+  .faq__title {
+  }
+
+  .faq__summary {
+    gap: var(--space-025);
+  }
+
+  .faq__answer {
+    margin-left: calc(1.75rem + var(--space-025));
+  }
+}
+</style>
+
+<script is:inline>
+  (() => {
+    const root = document.currentScript?.closest('[data-faq]');
+    if (!root) return;
+
+    const items = Array.from(root.querySelectorAll('[data-faq-item]'));
+
+    items.forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (!item.open) return;
+
+        items.forEach((other) => {
+          if (other !== item) {
+            other.open = false;
+          }
+        });
+      });
+    });
+  })();
+</script>

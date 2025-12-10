@@ -8,7 +8,7 @@ import type { PoppiGridModule } from './grid';
 import type { PoppiTestimonialModule } from './testimonial';
 import type { PoppiPillarsModule } from './pillars';
 import type { PoppiHowItWorksModule } from './howItWorks';
-import type { PoppiFaqModule } from './faq';
+import type { PoppiQaModule } from './qa';
 
 export type PoppiBlock =
   | { hero: PoppiHeroModule }
@@ -21,6 +21,6 @@ export type PoppiBlock =
   | { testimonial: PoppiTestimonialModule }
   | { pillars: PoppiPillarsModule }
   | { howItWorks: PoppiHowItWorksModule }
-  | { faq: PoppiFaqModule };
+  | { faq: PoppiQaModule };
 
 export type PoppiPage = PoppiBlock[];

@@ -8,7 +8,7 @@ import Grid from './blocks/Grid.astro';
 import Testimonial from './blocks/Testimonial.astro';
 import Pillars from './blocks/Pillars.astro';
 import HowItWorks from './blocks/HowItWorks.astro';
-import Faq from './blocks/Faq.astro';
+import Qa from './blocks/Qa.astro';
 
 export const poppiBlockMap = {
   hero: Hero,
@@ -21,7 +21,7 @@ export const poppiBlockMap = {
   testimonial: Testimonial,
   pillars: Pillars,
   howItWorks: HowItWorks,
-  faq: Faq
+  faq: Qa
 } as const;
 
 export type PoppiBlockKey = keyof typeof poppiBlockMap;

@@ -9,6 +9,7 @@ export interface PoppiSlalomItem {
 export interface PoppiSlalomModule {
   title: string;
   description?: string | null;
+  id?: string | null;
   image: string;
   align?: 'left' | 'right';
   eyebrow?: string | null;

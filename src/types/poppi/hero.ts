@@ -4,6 +4,7 @@ export interface PoppiHeroModule {
   title: string;
   subtitle?: string | null;
   description?: string | null;
+  id?: string | null;
   backgroundDesktop: string;
   backgroundTablet?: string | null;
   backgroundMobile?: string | null;

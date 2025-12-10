@@ -1,0 +1,76 @@
+[
+  {
+    "hero": {
+      "id": "hero",
+      "title": "Postani maestro",
+      "subtitle": null,
+      "description": "Odgovorna si osoba, želiš da zarađuješ? Poppi te spaja sa klijentima, a ti biraš poslove. Preuzmi Poppi Maestro app i počni danas.",
+      "backgroundDesktop": "/assets/images/hero/home-maestro.jpg",
+      "backgroundTablet": null,
+      "backgroundMobile": null,
+      "buttons": [
+        {
+          "label": "Preuzmi za Android",
+          "href": "https://play.google.com/store/apps/details?id=com.poppi.customer&hl=en",
+          "variant": "primary"
+        },
+        {
+          "label": "Preuzmi za iOS",
+          "href": "https://apps.apple.com/pk/app/poppi-help-simplified/id6752777572",
+          "variant": "secondary"
+        }
+      ],
+      "decorativeElements": [
+        "/assets/poppi/spark.svg",
+        "/assets/poppi/triangle-fill.svg",
+        "/assets/poppi/ellipse-fill.svg"
+      ],
+      "navLinks": [
+        { "label": "Kako radi", "href": "#kako-radi" },
+        { "label": "Instaliraj", "href": "#instaliraj" },
+        { "label": "Tim", "href": "#tim" }
+      ]
+    }
+  },
+  {
+    "howItWorks": {
+      "id": "kako-radi",
+      "title": "Kako funkcioniše Poppi Maestro",
+      "description": "Tri brza koraka da dobiješ, odgovoriš i potvrdiš posao.",
+      "steps": [
+        {
+          "title": "Dobili ste zahtev za uslugu",
+          "description": "Zahtev sadrži informacije o klijentu, adresi izvršenja usluge, datumu i okvirnom vremenu početka, kao i dodatne detalje koji vam pomažu da jasno razumete obim posla i procenite koliko vremena je potrebno.",
+          "image": "/assets/images/content/how-it-works-1.png"
+        },
+        {
+          "title": "Odgovor na zahtev",
+          "description": "Ako vam odgovaraju uslovi i termin, potrebno je samo da pošaljete svoju ponudu — odgovor na zahtev sa tačnim vremenom dolaska i cenom vašeg rada.",
+          "image": "/assets/images/content/how-it-works-2.png"
+        },
+        {
+          "title": "Odabran maestro",
+          "description": "Ako vas klijent izabere, dobićete obaveštenje da ste angažovani i da je termin zvanično zakazan.",
+          "image": "/assets/images/content/how-it-works-3.png"
+        }
+      ]
+    }
+  },
+  {
+    "content": {
+      "id": "instaliraj",
+      "title": null,
+      "description": "<span class=\"text-2xl weight-bold\"><a data-install-link href=\"https://poppi.app\">Instaliraj</a> Poppi Maestro app </span>",
+      "align": "center"
+    }
+  },
+  {
+    "slalom": {
+      "id": "tim",
+      "title": "Poppi tim",
+      "description": "Naš tim spaja te sa pouzdanim klijentima, pomaže ti oko logistike i obezbeđuje jasnu komunikaciju. Ti biraš poslove, mi brinemo da sve ide glatko.",
+      "image": "/assets/images/content/team.svg",
+      "align": "right"
+    }
+  }
+]

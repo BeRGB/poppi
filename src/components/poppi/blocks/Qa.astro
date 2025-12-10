@@ -1,11 +1,11 @@
 ---
-import type { PoppiFaqModule } from '../../../types/poppi/faq';
+import type { PoppiQaModule } from '../../../types/poppi/qa';
 
-const data = Astro.props as PoppiFaqModule;
+const data = Astro.props as PoppiQaModule;
 const items = data.items ?? [];
 ---
 {items.length > 0 && (
-  <section class="wrapper faq" id="faq" data-faq>
+  <section class="wrapper faq" id={data.id ?? 'faq'} data-faq>
     <div class="faq__body" data-layout="breakin">
       <div class="faq__header">
         {data.title && <h2 class="faq__title">{data.title}</h2>}

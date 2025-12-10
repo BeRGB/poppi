@@ -1,10 +1,14 @@
 ---
-import type { PoppiHeroModule } from '../../types/poppi/hero';
 import { preferDevAsset } from '../../utils/assets';
 import logo from '../../assets/brand/poppi/logo.svg';
 
-const { links = [] } = Astro.props as { links?: PoppiHeroModule['navLinks'] };
 const logoSrc = preferDevAsset(logo, '/assets/poppi/logo.svg');
+const navLinks = [
+  { label: 'Početna', href: '/' },
+  { label: 'Postani maestro', href: '/maestro', highlight: true },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Kontakt', href: '/#kontakt' },
+];
 ---
 <nav>
 <div class="wrapper navbar">
@@ -17,15 +21,17 @@ const logoSrc = preferDevAsset(logo, '/assets/poppi/logo.svg');
       <span></span>
       <span></span>
     </button>
-    {links && links.length > 0 && (
-      <nav class="navbar__menu" aria-label="Primarni meni">
-        {links.map((link) => (
-          <a class={`navbar__link ${link.highlight ? 'navbar__link--highlight' : ''}`} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </nav>
-    )}
+    <nav class="navbar__menu" aria-label="Primarni meni">
+      {navLinks.map((link) => (
+        <a
+          class={`navbar__link ${link.highlight ? 'navbar__link--highlight' : ''}`}
+          href={link.href}
+          data-nav-link
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
   </div>
 </div>
 </nav>
@@ -151,4 +157,40 @@ const logoSrc = preferDevAsset(logo, '/assets/poppi/logo.svg');
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
+
+  const smoothScroll = (target: string) => {
+    const element = document.querySelector(target);
+    if (!element) return false;
+
+    const start = window.scrollY;
+    const end = element.getBoundingClientRect().top + window.scrollY - 12;
+    const duration = 450;
+    const startTime = performance.now();
+
+    const easeInOutQuad = (t: number) => (t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t);
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeInOutQuad(progress);
+      window.scrollTo(0, start + (end - start) * eased);
+      if (progress < 1) requestAnimationFrame(step);
+    };
+
+    requestAnimationFrame(step);
+    return true;
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const url = new URL(link.href, window.location.href);
+      const isSamePage = url.pathname === window.location.pathname;
+      if (!url.hash || !isSamePage) return;
+
+      const didScroll = smoothScroll(url.hash);
+      if (didScroll) {
+        event.preventDefault();
+      }
+    });
+  });
 </script>

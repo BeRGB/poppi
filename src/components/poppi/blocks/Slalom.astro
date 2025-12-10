@@ -6,7 +6,7 @@ const alignRight = data.align === "right";
 const bullets = data.bullets ?? [];
 ---
 
-<section class={`wrapper slalom ${alignRight ? "slalom--right" : ""}`} data-layout="content">
+<section id={data.id ?? undefined} class={`wrapper slalom ${alignRight ? "slalom--right" : ""}`} data-layout="content">
   <div class="slalom__body" >
     <div class="slalom__media">
       <img

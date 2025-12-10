@@ -33,7 +33,7 @@ const decorative = [
 
 {
   steps.length > 0 && (
-    <section class="wrapper steps">
+    <section id={data.id ?? undefined} class="wrapper steps">
       <div class="steps__body" data-layout="content" data-steps>
         <div class="steps__header">
           {data.title && <h2 class="steps__title">{data.title}</h2>}

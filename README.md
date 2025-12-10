@@ -4,8 +4,9 @@ This is the Poppi marketing site built with [Astro 5](https://astro.build/). Con
 
 ## Project structure
 
-- `src/pages/index.astro` — entry page that renders blocks from `src/content/poppi/home.json`.
-- `src/content/poppi/home.json` — primary content source (copy, links, image paths).
+- `src/pages/index.astro` — home page (uses `src/content/poppi/home.json`).
+- `src/pages/maestro.astro` — “Postani maestro” page (uses `src/content/poppi/maestro.json`).
+- `src/content/poppi/home.json` & `src/content/poppi/maestro.json` — primary content sources (copy, links, image paths).
 - `src/components/poppi/blocks/*` — UI blocks used by the page.
 - `src/assets` — source of images/icons. These are copied to `public/assets` on build.
 - `public` — static assets served at runtime (final copies of images/icons).

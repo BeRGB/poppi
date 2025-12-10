@@ -5,6 +5,7 @@ export interface PoppiHowItWorksStep {
 }
 
 export interface PoppiHowItWorksModule {
+  id?: string | null;
   title: string;
   description?: string | null;
   eyebrow?: string | null;

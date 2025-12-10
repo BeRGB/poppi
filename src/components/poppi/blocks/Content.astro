@@ -4,7 +4,7 @@ import type { PoppiContentModule } from '../../../types/poppi/content';
 const data = Astro.props as PoppiContentModule;
 const align = data.align ?? 'center';
 ---
-<section class="wrapper content" data-align={align}  data-layout="content">
+<section id={data.id ?? undefined} class="wrapper content" data-align={align}  data-layout="content">
   <div class="content__container">
     <div class="content__body">
       <div class="content__headline">

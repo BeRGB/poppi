@@ -12,6 +12,7 @@ const buttons = data.buttons ?? [];
 const decorative = data.decorativeElements ?? [];
 ---
 <section
+  id={data.id ?? undefined}
   class="hero wrapper"
   style={`--hero-bg-desktop:url('${bgDesktop}'); --hero-bg-tablet:url('${bgTablet}'); --hero-bg-mobile:url('${bgMobile}');`}
 >

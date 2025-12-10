@@ -140,10 +140,11 @@ const navLinks = [
   const nav = document.querySelector('.navbar');
   const burger = document.querySelector('.navbar__burger');
   const menu = document.querySelector('.navbar__menu');
+  const SCROLL_THRESHOLD = 48;
 
   const handleScroll = () => {
     if (!nav) return;
-    if (window.scrollY > 8) {
+    if (window.scrollY > SCROLL_THRESHOLD) {
       nav.classList.add('is-scrolled');
     } else {
       nav.classList.remove('is-scrolled');

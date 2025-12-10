@@ -13,23 +13,26 @@ const items = data.items ?? [];
       </div>
 
       <div class="faq__list">
-        {items.map((item, index) => (
-          <details
-            class="faq__item"
-            data-faq-item
-            data-index={index}
-            open={item.openByDefault ?? index === 0}
-          >
-            <summary class="faq__summary">
-              <span class="faq__number">{index + 1}.</span>
-              <span class="faq__question">{item.question}</span>
-              <span class="faq__chevron" aria-hidden="true"></span>
-            </summary>
-            <div class="faq__answer">
-              <p>{item.answer}</p>
-            </div>
-          </details>
-        ))}
+        {items.map((item, index) => {
+          const question = item.question.replace(/^[0-9]+\.?\s*/, '');
+          return (
+            <details
+              class="faq__item"
+              data-faq-item
+              data-index={index}
+              open={item.openByDefault ?? index === 0}
+            >
+              <summary class="faq__summary">
+                <span class="faq__number">{index + 1}.</span>
+                <span class="faq__question">{question}</span>
+                <span class="faq__chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          );
+        })}
       </div>
     </div>
   </section>

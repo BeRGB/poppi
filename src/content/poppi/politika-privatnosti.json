@@ -1,0 +1,52 @@
+[
+  {
+    "faq": {
+      "id": "politika-privatnosti",
+      "title": "Politika privatnosti",
+      "description": null,
+      "items": [
+        {
+          "question": "1. Uvod",
+          "answer": "Dobrodošli na našu veb stranicu. Vaša privatnost nam je od izuzetne važnosti i posvećeni smo zaštiti vaših ličnih podataka u skladu sa zakonima Republike Srbije i Opštom uredbom o zaštiti podataka o ličnosti (GDPR). Ova Politika privatnosti objašnjava kako prikupljamo, koristimo i štitimo vaše podatke.",
+          "openByDefault": true
+        },
+        {
+          "question": "2. Koje podatke prikupljamo?",
+          "answer": "Osnovni lični podaci: ime, prezime, adresa, e-mail adresa, broj telefona. Tehnički podaci: IP adresa, podaci o pretraživaču, kolačići, podaci o uređaju. Podaci o interakciji: istorija poseta, način korišćenja našeg sajta, preferencije korisnika. Podaci o plaćanju: broj računa i podaci o transakcijama (samo ako je primenljivo)."
+        },
+        {
+          "question": "3. Kako koristimo vaše podatke?",
+          "answer": "Za obradu vaših zahteva i pružanje usluga, za poboljšanje korisničkog iskustva, za pravne i sigurnosne svrhe i za marketing i komunikaciju (uz vašu saglasnost)."
+        },
+        {
+          "question": "4. Pravni osnov za obradu podataka",
+          "answer": "Saglasnost, izvršenje ugovora, zakonska obaveza i legitimni interes predstavljaju osnov na kome obrađujemo podatke."
+        },
+        {
+          "question": "5. Kako štitimo vaše podatke?",
+          "answer": "Šifrovanje podataka, ograničen pristup i redovne bezbednosne provere čuvaju vaše informacije."
+        },
+        {
+          "question": "6. Kolačići i slične tehnologije",
+          "answer": "Naš sajt koristi kolačiće za funkcionalnost sajta, analizu performansi, personalizaciju sadržaja i marketing. Možete upravljati kolačićima putem podešavanja vašeg pretraživača."
+        },
+        {
+          "question": "7. Sa kim delimo vaše podatke?",
+          "answer": "Podatke delimo sa pružateljima usluga poput hosting provajdera ili procesora plaćanja, sa pravnim organima kada je neophodno i sa partnerima u marketingu isključivo uz vašu saglasnost."
+        },
+        {
+          "question": "8. Vaša prava",
+          "answer": "Pravo na pristup, pravo na ispravku, pravo na brisanje, pravo na prigovor i pravo na prenosivost podataka. Za ostvarenje prava kontaktirajte nas putem navedenih podataka."
+        },
+        {
+          "question": "9. Kontakt",
+          "answer": "Za sva pitanja u vezi sa ovom Politikom privatnosti možete nas kontaktirati putem e-maila: office@poppi.app."
+        },
+        {
+          "question": "10. Izmene politike privatnosti",
+          "answer": "Ova politika privatnosti može biti ažurirana s vremena na vreme. Sve promene biće objavljene na ovoj stranici, a ukoliko su značajne, obavestićemo vas putem e-maila ili drugog odgovarajućeg kanala."
+        }
+      ]
+    }
+  }
+]

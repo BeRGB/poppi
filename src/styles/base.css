@@ -128,3 +128,12 @@ button {
   height: 1px;
   background: var(--border-default);
 }
+
+/* When a page has no hero block, nudge the first section below the fixed navbar */
+main > .wrapper:first-of-type:not(.hero) {
+  margin-top: 5rem;
+  border: none;
+}
+main > .wrapper:first-of-type:not(.hero)::before {
+  display: none;
+}

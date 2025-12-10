@@ -1,0 +1,26 @@
+---
+import '../styles/base.css';
+import '../styles/utilities.css';
+import BlockRenderer from '../components/poppi/BlockRenderer.astro';
+import NavBar from '../components/poppi/NavBar.astro';
+import Footer from '../components/poppi/Footer.astro';
+import terms from '../content/poppi/uslovi-koriscenja.json';
+import type { PoppiPage } from '../types/poppi/blocks';
+
+const blocks = terms as PoppiPage;
+const heroBlock = blocks.find((block) => 'hero' in block)?.hero;
+---
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poppi — Uslovi korišćenja</title>
+  </head>
+  <body>
+    <NavBar links={heroBlock?.navLinks} />
+    <main>
+      <BlockRenderer blocks={blocks} />
+    </main>
+    <Footer />
+  </body>
+</html>

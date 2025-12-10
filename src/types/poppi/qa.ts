@@ -1,6 +1,7 @@
 export interface PoppiQaItem {
   question: string;
-  answer: string;
+  answerTitle?: string;
+  answer: string | string[];
   openByDefault?: boolean;
 }
 

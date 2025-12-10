@@ -14,7 +14,8 @@ const items = data.items ?? [];
 
       <div class="faq__list">
         {items.map((item, index) => {
-          const question = item.question.replace(/^[0-9]+\.?\s*/, '');
+          const answers = (Array.isArray(item.answer) ? item.answer : [item.answer]).filter(Boolean);
+          const answerTitle = item.answerTitle ?? item.question;
           return (
             <details
               class="faq__item"
@@ -24,11 +25,22 @@ const items = data.items ?? [];
             >
               <summary class="faq__summary">
                 <span class="faq__number">{index + 1}.</span>
-                <span class="faq__question">{question}</span>
+                <span class="faq__question">{item.question}</span>
                 <span class="faq__chevron" aria-hidden="true"></span>
               </summary>
               <div class="faq__answer">
-                <p>{item.answer}</p>
+                <p class="faq__paragraph faq__paragraph--title">
+                  <strong>{answerTitle}</strong>
+                </p>
+                {answers.map((paragraph) => {
+                  const isSubheading =
+                    /^\d+\.\d+\.\s/.test(paragraph) && !paragraph.trim().endsWith('.');
+                  return (
+                    <p class={`faq__paragraph ${isSubheading ? 'faq__paragraph--subheading' : ''}`}>
+                      {isSubheading ? <strong>{paragraph}</strong> : paragraph}
+                    </p>
+                  );
+                })}
               </div>
             </details>
           );
@@ -120,6 +132,19 @@ const items = data.items ?? [];
   margin-left: calc(1.75rem + var(--space-050));
   color: var(--text-secondary);
   max-width: 72ch;
+}
+
+.faq__paragraph {
+  margin: 0 0 var(--space-050);
+}
+
+.faq__paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.faq__paragraph--subheading {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
 }
 
 .faq__item[open] .faq__summary {

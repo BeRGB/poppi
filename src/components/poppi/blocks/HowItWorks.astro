@@ -29,6 +29,15 @@ const decorative = [
     size: "16px",
   },
 ];
+
+const stepImages = steps
+  .map((step) => step.image)
+  .filter((src): src is string => Boolean(src));
+const firstStepImage = stepImages[0] ?? null;
+const decorativeSources = decorative.map(({ src }) => src);
+const inlineDecorativeSources = JSON.stringify(decorativeSources);
+const inlineStepImages = JSON.stringify(stepImages);
+const inlineFirstStepImage = JSON.stringify(firstStepImage);
 ---
 
 {
@@ -63,14 +72,23 @@ const decorative = [
                       class="steps__decor-item"
                       src={shape.src}
                       alt=""
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
+                      fetchpriority="high"
                       style={`--decor-top:${shape.top}; --decor-left:${shape.left}; --decor-size:${shape.size};`}
                     />
                   ))}
                 </div>
 
                 <div class="steps__item-media-inner">
-                  <img src={step.image} alt={step.title} loading="lazy" />
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchpriority={idx === 0 ? "high" : "auto"}
+                    decoding="async"
+                    data-step-image
+                  />
                 </div>
               </div>
             </div>
@@ -261,8 +279,36 @@ const decorative = [
   }
 </style>
 
-<script is:inline>
-  (() => {
+<script
+  is:inline
+  set:html={`(() => {
+    const decorativeSources = ${inlineDecorativeSources};
+    const stepImages = ${inlineStepImages};
+
+    const preloadImages = (sources, fetchPriority = "auto") => {
+      Array.from(new Set(sources)).forEach((src) => {
+        if (!src) return;
+        const image = new Image();
+        if ("fetchPriority" in image && fetchPriority !== "auto") {
+          image.fetchPriority = fetchPriority;
+        }
+        image.decoding = "async";
+        image.src = src;
+      });
+    };
+
+    const immediatePreloads = [...decorativeSources, ${inlineFirstStepImage}].filter(Boolean);
+    preloadImages(immediatePreloads, "high");
+
+    const preloadRemainingStepImages = () => preloadImages(stepImages.slice(1), "low");
+    if (stepImages.length > 1) {
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(preloadRemainingStepImages, { timeout: 1500 });
+      } else {
+        setTimeout(preloadRemainingStepImages, 400);
+      }
+    }
+
     const root = document.querySelector("[data-steps]");
     if (!root) return;
 
@@ -285,5 +331,5 @@ const decorative = [
     });
 
     setActive(0);
-  })();
-</script>
+  })();`}
+></script>

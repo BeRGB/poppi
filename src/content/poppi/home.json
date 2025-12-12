@@ -96,39 +96,48 @@
       "items": [
         {
           "question": "Kako funkcioniše aplikacija?",
+          "answerTitle": "",
           "answer": "Dizajniran da pojednostavi vaše svakodnevne zadatke, Poppi obezbeđuje besprekorno iskustvo tako što vas povezuje sa verifikovanim Maestrom na osnovu vaših potreba, lokacije i rasporeda. Nema više beskrajne pretrage ili nepouzdanih preporuka – samo brza, pouzdana usluga na dohvat ruke. Za pružaoce usluga, Poppi nudi moćan način za rast vašeg poslovanja, postizanje novih klijenata i upravljanje rezervacijama – sve na jednom mestu",
           "openByDefault": true
         },
         {
           "question": "Ko pruža usluge čišćenja?",
+          "answerTitle": "",
           "answer": "Usluge pružaju verifikovani maestri iz Poppi mreže koji prolaze proveru kvaliteta i dobijaju ocene korisnika posle svakog posla."
         },
         {
           "question": "Da li mogu da biram ko mi dolazi?",
+          "answerTitle": "",
           "answer": "Možeš uneti preferencije i označiti omiljene maestre. Aplikacija zatim povezuje zahtev sa onima koji najbolje odgovaraju tvom terminu i kriterijumima."
         },
         {
           "question": "Koje vrste čišćenja nudite?",
+          "answerTitle": "",
           "answer": "Nudimo standardno održavanje doma, dubinsko čišćenje, čišćenje poslovnih prostora i specifične zadatke poput prozora ili detaljnog kuhinjskog čišćenja."
         },
         {
           "question": "Da li mogu da zakažem redovno čišćenje?",
+          "answerTitle": "",
           "answer": "Da, možeš podesiti ponavljajuće termine (nedeljno, dvonedeljno ili mesečno) i po potrebi ih menjati u aplikaciji."
         },
         {
           "question": "Kako plaćam uslugu?",
+          "answerTitle": "",
           "answer": "Plaćanje ide bezgotovinski u aplikaciji putem kartice, a nakon čišćenja dobijaš račun i potvrdu o izvršenoj usluzi."
         },
         {
           "question": "Šta ako nisam zadovoljan/na uslugom?",
+          "answerTitle": "",
           "answer": "Ako nešto nije urađeno kako treba, prijavi kroz aplikaciju ili podršku – ponudićemo korekciju, novi termin ili povraćaj u skladu sa politikom kvaliteta."
         },
         {
           "question": "Da li su čistači osigurani?",
+          "answerTitle": "",
           "answer": "Maestri na Poppi platformi prolaze verifikaciju i imaju pokriće u skladu sa pravilima platforme, tako da je tvoj prostor zaštićen."
         },
         {
           "question": "Šta ako želim da otkažem zakazano čišćenje?",
+          "answerTitle": "",
           "answer": "Termin možeš otkazati direktno u aplikaciji; javi što ranije da obavestimo maestra i oslobodimo termin bez dodatnih troškova."
         }
       ]

@@ -76,24 +76,22 @@ const align = data.align ?? 'center';
   justify-content: flex-end;
 }
 
-@media (max-width: 640px) {
-  .content__container {
-    padding: var(--space-150) var(--padding-inline);
-  }
-}
+
 </style>
 
 <script is:inline>
   (() => {
-    const playStoreUrl =
+    const defaultPlayStoreUrl =
       'https://play.google.com/store/apps/details?id=com.poppi.customer&hl=en';
-    const appStoreUrl =
+    const defaultAppStoreUrl =
       'https://apps.apple.com/pk/app/poppi-help-simplified/id6752777572';
 
     const installLinks = document.querySelectorAll('a[data-install-link]');
     if (!installLinks.length) return;
 
-    const resolveTarget = () => {
+    const resolveTarget = (link) => {
+      const playStoreUrl = link.dataset.androidUrl || defaultPlayStoreUrl;
+      const appStoreUrl = link.dataset.iosUrl || defaultAppStoreUrl;
       const ua = navigator.userAgent || '';
       if (/Android/i.test(ua)) return playStoreUrl;
       if (/iPhone|iPad|iPod|Macintosh/.test(ua)) return appStoreUrl;
@@ -102,7 +100,7 @@ const align = data.align ?? 'center';
 
     installLinks.forEach((link) => {
       link.addEventListener('click', (event) => {
-        const target = resolveTarget();
+        const target = resolveTarget(link);
         if (!target) return;
         event.preventDefault();
         window.location.href = target;

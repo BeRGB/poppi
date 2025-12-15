@@ -73,14 +73,68 @@
 :root {
   --font-sans: 'DM Sans', 'DM Sans Pro', sans-serif;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-  --text-3xl: 2.5rem;
-  --text-4xl: 3rem;
+  /* Fluid viewport bounds */
+  --font-viewport-min: 360px;
+  --font-viewport-max: 1120px;
+  --font-fluid-range: calc(var(--font-viewport-max) - var(--font-viewport-min));
+  --font-fluid-progress: clamp(
+    0,
+    calc((100vw - var(--font-viewport-min)) / var(--font-fluid-range)),
+    1
+  );
+
+  /* Root tokens (font sizes min/max) */
+  --font-h1-min: 2.6rem;
+  --font-h1-max: 4rem;
+  --font-h2-min: 2rem;
+  --font-h2-max: 2.5rem;
+  --font-h3-min: 1.5rem;
+  --font-h3-max: 2rem;
+  --font-h4: 1.35rem;
+  --font-h5: 1.125rem;
+  --font-h6: 0.95rem;
+
+  /* Body / small / lead text */
+  --font-lead: 1.125rem;
+  --font-body: 1rem;
+  --font-body-small: 0.875rem;
+  --font-caption: 0.75rem;
+
+  /* Fluid clamp definitions */
+  --font-h1: clamp(
+    var(--font-h1-min),
+    calc(var(--font-h1-min) + (var(--font-h1-max) - var(--font-h1-min)) * var(--font-fluid-progress)),
+    var(--font-h1-max)
+  );
+  --font-h2: clamp(
+    var(--font-h2-min),
+    calc(var(--font-h2-min) + (var(--font-h2-max) - var(--font-h2-min)) * var(--font-fluid-progress)),
+    var(--font-h2-max)
+  );
+  --font-h3: clamp(
+    var(--font-h3-min),
+    calc(var(--font-h3-min) + (var(--font-h3-max) - var(--font-h3-min)) * var(--font-fluid-progress)),
+    var(--font-h3-max)
+  );
+
+  /* Line heights (unitless) */
+  --leading-h1: 1.1;
+  --leading-h2: 1.15;
+  --leading-h3: 1.2;
+  --leading-h4: 1.25;
+  --leading-h5: 1.35;
+  --leading-h6: 1.4;
+  --leading-body: 1.6;
+
+  /* Legacy text utility aliases */
+  --text-xs: var(--font-caption);
+  --text-sm: var(--font-body-small);
+  --text-base: var(--font-body);
+  --text-lg: var(--font-lead);
+  --text-xl: var(--font-h4);
+  --text-2xl: var(--font-h3);
+  --text-3xl: var(--font-h2);
+  --text-4xl: var(--font-h1);
 
   --leading-tight: 1.1;
   --leading-normal: 1.4;
@@ -114,6 +168,15 @@
   --content-max-width: var(--max-width);
 }
 
+:root {
+  /* Tailwind breakpoints */
+  --screen-sm: 40rem;  /* 640px */
+  --screen-md: 48rem;  /* 768px */
+  --screen-lg: 64rem;  /* 1024px */
+  --screen-xl: 80rem;  /* 1280px */
+  --screen-2xl: 96rem; /* 1536px */
+}
+
 :root.dark {
   --text-primary: #fff;
   --surface-base: #111;
@@ -121,5 +184,13 @@
 }
 
 :root {
-  --section-space: var(--space-300);
+  --section-space: var(--space-150); /* default section spacing */
+}
+
+
+
+@media (min-width: 64rem) { /* lg / 1024px */
+  :root {
+    --section-space: var(--space-300); /* spacious sections on lg+ */
+  }
 }

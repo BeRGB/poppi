@@ -102,8 +102,14 @@ const inlineFirstStepImage = JSON.stringify(firstStepImage);
 <style>
   .steps {
     position: relative;
-    --steps-padding: var(--space-200);
+    --steps-padding: var(--space-100);
     --steps-gap: var(--space-100);
+  }
+
+  @media (min-width: 64rem) {
+    .steps {
+    --steps-padding: var(--space-200);
+    }
   }
 
   .steps__body {

@@ -25,8 +25,12 @@ const items = data.items ?? [];
 <style>
 .pillars {
   position: relative;
-  --section-space : var(--space-200);
-  padding-block: var(--section-space);
+  
+}
+@media (min-width: 64rem) {
+  .pillars{ 
+    padding-block: calc(var(--section-space) - var(--space-100));
+  } 
 }
 
 .pillars__body {
@@ -74,12 +78,4 @@ const items = data.items ?? [];
   color: var(--text-secondary);
 }
 
-@media (max-width: 640px) {
-  .pillars__body {
-    padding: var(--space-200) var(--padding-inline);
-  }
-
-  .pillars__title {
-  }
-}
 </style>

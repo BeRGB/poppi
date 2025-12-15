@@ -11,12 +11,12 @@
       "buttons": [
         {
           "label": "Preuzmi za Android",
-          "href": "https://play.google.com/store/apps/details?id=com.poppi.customer&hl=en",
+          "href": "https://play.google.com/store/apps/details?id=com.poppi.partner&hl=en",
           "variant": "primary"
         },
         {
           "label": "Preuzmi za iOS",
-          "href": "https://apps.apple.com/pk/app/poppi-help-simplified/id6752777572",
+          "href": "https://apps.apple.com/rs/app/poppi-maestro/id6752777699",
           "variant": "secondary"
         }
       ],
@@ -60,7 +60,7 @@
     "content": {
       "id": "instaliraj",
       "title": null,
-      "description": "<span class=\"text-2xl weight-bold\"><a data-install-link href=\"https://poppi.app\">Instaliraj</a> Poppi Maestro app </span>",
+      "description": "<span class=\"text-2xl weight-bold\"><a data-install-link data-android-url=\"https://play.google.com/store/apps/details?id=com.poppi.partner&hl=en\" data-ios-url=\"https://apps.apple.com/rs/app/poppi-maestro/id6752777699\" href=\"https://apps.apple.com/rs/app/poppi-maestro/id6752777699\">Instaliraj</a> Poppi Maestro app </span>",
       "align": "center"
     }
   },

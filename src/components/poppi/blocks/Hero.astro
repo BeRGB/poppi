@@ -17,7 +17,7 @@ const decorative = data.decorativeElements ?? [];
   style={`--hero-bg-desktop:url('${bgDesktop}'); --hero-bg-tablet:url('${bgTablet}'); --hero-bg-mobile:url('${bgMobile}');`}
 >
 
-  <div class="hero__content">
+  <div class="hero__content text-shadow-md">
     <h1 class="hero__title" set:html={data.title}></h1>
     {data.description && <p class="hero__description">{data.description}</p>}
     {buttons.length > 0 && (

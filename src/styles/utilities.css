@@ -23,6 +23,9 @@
 .center { justify-content: center; align-items: center; }
 .rounded-md { border-radius: var(--radius-md); }
 .shadow-md { box-shadow: var(--shadow-md); }
+.text-shadow-sm { text-shadow: var(--text-shadow-sm); }
+.text-shadow-md { text-shadow: var(--text-shadow-md); }
+.text-shadow-lg { text-shadow: var(--text-shadow-lg); }
 
 .container {
   width: min(var(--max-width), 100%);

@@ -4,6 +4,8 @@ import type { PoppiTestimonialModule } from '../../../types/poppi/testimonial';
 const data = Astro.props as PoppiTestimonialModule;
 const items = data.items ?? [];
 const interval = data.intervalMs ?? 10000;
+const trackCount = items.length > 1 ? items.length + 2 : items.length;
+const initialActiveIndex = items.length > 1 ? 1 : 0;
 ---
 {items.length > 0 && (
   <section class="wrapper testimonials" data-testimonial data-interval={interval}>
@@ -11,7 +13,20 @@ const interval = data.intervalMs ?? 10000;
       {data.title && <h2 class="testimonials__title">{data.title}</h2>}
 
       <div class="testimonials__viewport" data-testimonial-viewport>
-        <div class="testimonials__track" data-testimonial-track style={`--count:${items.length}; --active-index:0;`}>
+        <div class="testimonials__track" data-testimonial-track style={`--count:${trackCount}; --active-index:${initialActiveIndex};`}>
+          {items.length > 1 && (
+            <article class="testimonial-card" data-testimonial-item data-clone aria-hidden="true">
+              {items[items.length - 1]?.avatar && (
+                <img class="testimonial-card__avatar" src={items[items.length - 1]?.avatar} alt={items[items.length - 1]?.name} loading="lazy" />
+              )}
+              <div class="testimonial-card__content">
+                <p class="testimonial-card__name">{items[items.length - 1]?.name}</p>
+                {items[items.length - 1]?.role && <p class="testimonial-card__role">{items[items.length - 1]?.role}</p>}
+                <p class="testimonial-card__quote">“{items[items.length - 1]?.quote}”</p>
+              </div>
+            </article>
+          )}
+
           {items.map((item, index) => (
             <article class="testimonial-card" data-testimonial-item data-index={index} aria-hidden={index === 0 ? 'false' : 'true'}>
               {item.avatar && <img class="testimonial-card__avatar" src={item.avatar} alt={item.name} loading="lazy" />}
@@ -22,6 +37,17 @@ const interval = data.intervalMs ?? 10000;
               </div>
             </article>
           ))}
+
+          {items.length > 1 && (
+            <article class="testimonial-card" data-testimonial-item data-clone aria-hidden="true">
+              {items[0]?.avatar && <img class="testimonial-card__avatar" src={items[0]?.avatar} alt={items[0]?.name} loading="lazy" />}
+              <div class="testimonial-card__content">
+                <p class="testimonial-card__name">{items[0]?.name}</p>
+                {items[0]?.role && <p class="testimonial-card__role">{items[0]?.role}</p>}
+                <p class="testimonial-card__quote">“{items[0]?.quote}”</p>
+              </div>
+            </article>
+          )}
         </div>
       </div>
 
@@ -64,6 +90,8 @@ const interval = data.intervalMs ?? 10000;
   overflow: hidden;
   position: relative;
   margin: 0 auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 .testimonials__track {
@@ -180,19 +208,45 @@ const interval = data.intervalMs ?? 10000;
 
     testimonials.forEach((root) => {
       root.dataset.initialized = 'true';
-      const items = Array.from(root.querySelectorAll<HTMLElement>('[data-testimonial-item]'));
+      const items = Array.from(root.querySelectorAll<HTMLElement>('[data-testimonial-item]:not([data-clone])'));
+      const clones = Array.from(root.querySelectorAll<HTMLElement>('[data-testimonial-item][data-clone]'));
       const track = root.querySelector<HTMLElement>('[data-testimonial-track]');
       const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-testimonial-dot]'));
+      const viewport = root.querySelector<HTMLElement>('[data-testimonial-viewport]');
       const intervalMs = Number(root.dataset.interval ?? '10000') || 10000;
 
       if (!track || items.length <= 1) return;
 
       let activeIndex = 0;
+      let visualIndex = 1; // start after the leading clone
+      const totalSlides = items.length + clones.length;
       let timer: number | undefined;
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastY = 0;
+      let isSwiping = false;
+      let hasSwipeIntent = false;
+      let pointerId: number | null = null;
+      let isAnimating = false;
+      const swipeThreshold = 40;
 
-      const setActive = (nextIndex: number) => {
-        activeIndex = (nextIndex + items.length) % items.length;
-        track.style.setProperty('--active-index', String(activeIndex));
+      track.style.setProperty('--count', String(totalSlides));
+
+      const applyVisualIndex = (index: number, immediate = false) => {
+        if (immediate) {
+          track.style.transition = 'none';
+        }
+        track.style.setProperty('--active-index', String(index));
+        if (immediate) {
+          // Force reflow so transition reset takes effect.
+          void track.offsetWidth;
+          track.style.removeProperty('transition');
+          isAnimating = false;
+        }
+      };
+
+      const updateActiveState = () => {
         items.forEach((item, idx) => item.setAttribute('aria-hidden', idx === activeIndex ? 'false' : 'true'));
         dots.forEach((dot, idx) => {
           const isActive = idx === activeIndex;
@@ -201,9 +255,30 @@ const interval = data.intervalMs ?? 10000;
         });
       };
 
+      const moveBy = (delta: number) => {
+        if (delta === 0 || isAnimating) return;
+        const targetVisual = visualIndex + delta;
+        const clampedVisual = Math.max(0, Math.min(totalSlides - 1, targetVisual));
+        if (clampedVisual === visualIndex) return;
+        isAnimating = true;
+        activeIndex = (activeIndex + delta + items.length) % items.length;
+        visualIndex = clampedVisual;
+        applyVisualIndex(visualIndex);
+        updateActiveState();
+      };
+
+      const goToIndex = (nextIndex: number) => {
+        if (nextIndex === activeIndex || isAnimating) return;
+        isAnimating = true;
+        activeIndex = (nextIndex + items.length) % items.length;
+        visualIndex = activeIndex + 1;
+        applyVisualIndex(visualIndex);
+        updateActiveState();
+      };
+
       const start = () => {
         clearInterval(timer);
-        timer = window.setInterval(() => setActive(activeIndex + 1), intervalMs);
+        timer = window.setInterval(() => moveBy(1), intervalMs);
       };
 
       const stop = () => clearInterval(timer);
@@ -211,7 +286,7 @@ const interval = data.intervalMs ?? 10000;
       dots.forEach((dot) => {
         dot.addEventListener('click', () => {
           const index = Number(dot.dataset.index);
-          setActive(index);
+          goToIndex(index);
           start();
         });
       });
@@ -219,8 +294,99 @@ const interval = data.intervalMs ?? 10000;
       root.addEventListener('pointerenter', stop);
       root.addEventListener('pointerleave', start);
 
+      if (viewport) {
+        const releasePointer = () => {
+          if (pointerId !== null && viewport.hasPointerCapture(pointerId)) {
+            viewport.releasePointerCapture(pointerId);
+          }
+          pointerId = null;
+        };
+
+        const onPointerDown = (event: PointerEvent) => {
+          // Ignore mouse drags on desktop, allow touch and pen for mobile swipe.
+          if (event.pointerType === 'mouse' && window.innerWidth > 768) return;
+          if (isAnimating) return;
+          isSwiping = true;
+          hasSwipeIntent = false;
+          startX = event.clientX;
+          startY = event.clientY;
+          lastX = startX;
+          lastY = startY;
+          pointerId = event.pointerId;
+          stop();
+        };
+
+        const onPointerMove = (event: PointerEvent) => {
+          if (!isSwiping) return;
+          lastX = event.clientX;
+          lastY = event.clientY;
+          const deltaX = lastX - startX;
+          const deltaY = lastY - startY;
+
+          if (!hasSwipeIntent) {
+            if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 8) {
+              // Vertical scroll intent, abort swipe.
+              isSwiping = false;
+              hasSwipeIntent = false;
+              start();
+              releasePointer();
+              return;
+            }
+            if (Math.abs(deltaX) > 8) {
+              hasSwipeIntent = true;
+              if (pointerId !== null) {
+                viewport.setPointerCapture(pointerId);
+              }
+            }
+          }
+
+          if (hasSwipeIntent) {
+            event.preventDefault();
+          }
+        };
+
+        const onPointerUp = (event: PointerEvent) => {
+          if (!isSwiping) return;
+          isSwiping = false;
+          const deltaX = lastX - startX;
+          const shouldSwipe = hasSwipeIntent && Math.abs(deltaX) > swipeThreshold;
+          hasSwipeIntent = false;
+          if (shouldSwipe) {
+            moveBy(deltaX < 0 ? 1 : -1);
+          }
+          start();
+          releasePointer();
+        };
+
+        const onPointerCancel = (event: PointerEvent | Event) => {
+          if (!isSwiping) return;
+          isSwiping = false;
+          hasSwipeIntent = false;
+          start();
+          releasePointer();
+        };
+
+        viewport.addEventListener('pointerdown', onPointerDown);
+        viewport.addEventListener('pointermove', onPointerMove);
+        viewport.addEventListener('pointerup', onPointerUp);
+        viewport.addEventListener('pointercancel', onPointerCancel);
+      }
+
+      track.addEventListener('transitionend', (event) => {
+        if (event.propertyName !== 'transform') return;
+        if (visualIndex === 0) {
+          visualIndex = items.length;
+          applyVisualIndex(visualIndex, true);
+        } else if (visualIndex === totalSlides - 1) {
+          visualIndex = 1;
+          applyVisualIndex(visualIndex, true);
+        }
+        isAnimating = false;
+      });
+
       // Initialize
-      setActive(0);
+      applyVisualIndex(visualIndex, true);
+      updateActiveState();
       start();
     });
   };

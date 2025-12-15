@@ -41,17 +41,17 @@
         {
           "title": "Dobili ste zahtev za uslugu",
           "description": "Zahtev sadrži informacije o klijentu, adresi izvršenja usluge, datumu i okvirnom vremenu početka, kao i dodatne detalje koji vam pomažu da jasno razumete obim posla i procenite koliko vremena je potrebno.",
-          "image": "/assets/images/content/how-it-works-1.png"
+          "image": "/assets/images/content/m-how-it-works-1.png"
         },
         {
           "title": "Odgovor na zahtev",
           "description": "Ako vam odgovaraju uslovi i termin, potrebno je samo da pošaljete svoju ponudu — odgovor na zahtev sa tačnim vremenom dolaska i cenom vašeg rada.",
-          "image": "/assets/images/content/how-it-works-2.png"
+          "image": "/assets/images/content/m-how-it-works-2.png"
         },
         {
           "title": "Odabran maestro",
           "description": "Ako vas klijent izabere, dobićete obaveštenje da ste angažovani i da je termin zvanično zakazan.",
-          "image": "/assets/images/content/how-it-works-3.png"
+          "image": "/assets/images/content/m-how-it-works-3.png"
         }
       ]
     }
